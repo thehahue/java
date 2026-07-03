@@ -47,11 +47,21 @@ public class Uebung06MethodReferences {
         System.out.println(personAusName.apply("Mira"));
         System.out.println(personAusNameKurz.apply("Noah"));
 
-        // Aufgabe:
-        // 1. Ersetze ein Lambda aus Uebung 05 durch eine Method Reference.
-        // 2. Sortiere Personen nach Kurs mit Comparator.comparing(Person::kurs).
-        // 3. Verwende String::length als Function<String, Integer>.
-        // 4. Verwende System.out::println in einer eigenen Liste mit Zahlen.
+        System.out.println("Namen in Grossbuchstaben mit Method Reference:");
+        namen.stream()
+                .map(String::toUpperCase)
+                .forEach(System.out::println);
+
+        System.out.println("Nach Kurs sortiert:");
+        personen.stream()
+                .sorted(Comparator.comparing(Person::kurs))
+                .forEach(Uebung06MethodReferences::personDrucken);
+
+        Function<String, Integer> laenge = String::length;
+        System.out.println("Laenge von Lambda: " + laenge.apply("Lambda"));
+
+        List<Integer> zahlen = List.of(3, 6, 9, 12);
+        zahlen.forEach(System.out::println);
     }
 
     private static void personDrucken(Person person) {

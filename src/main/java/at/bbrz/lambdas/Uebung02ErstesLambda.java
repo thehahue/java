@@ -5,7 +5,7 @@ public class Uebung02ErstesLambda {
     public static void main(String[] args) {
         System.out.println("Uebung 02: Erstes Lambda");
 
-        Rechner addition = (a, b) -> a + b;
+        Rechner addition = (wert1, wert2) -> wert1 + wert2;
         Rechner subtraktion = (a, b) -> a - b;
         Rechner multiplikation = (a, b) -> a * b;
         Rechner division = (a, b) -> a / b;
@@ -23,10 +23,14 @@ public class Uebung02ErstesLambda {
         ausfuehren("Quadratsumme", (a, b) -> a * a + b * b);
         ausfuehren("Rest", (a, b) -> a % b);
 
-        // Aufgabe:
-        // 1. Schreibe ein Lambda fuer Potenz: a hoch b.
-        // 2. Schreibe ein Lambda fuer den Mittelwert von zwei Zahlen.
-        // 3. Uebergib dein Lambda direkt an die Methode ausfuehren.
+        Rechner potenz = (a, b) -> (int) Math.pow(a, b);
+        Rechner mittelwert = (a, b) -> (a + b) / 2;
+
+        System.out.println("8 hoch 2 = " + potenz.berechne(8, 2));
+        System.out.println("Mittelwert von 8 und 2 = " + mittelwert.berechne(8, 2));
+
+        ausfuehren("Potenz", (a, b) -> (int) Math.pow(a, b));
+        ausfuehren("Mittelwert", (a, b) -> (a + b) / 2);
     }
 
     private static void ausfuehren(String name, Rechner rechner) {

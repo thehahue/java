@@ -43,10 +43,14 @@ public class Uebung04StandardInterfaces {
         System.out.println("Gutes Passwort geheim12? " + gutesPasswort.test("geheim12"));
         System.out.println("Gutes Passwort geheim? " + gutesPasswort.test("geheim"));
 
-        // Aufgabe:
-        // 1. Erstelle ein Predicate<String>, das E-Mail-Adressen mit @ erkennt.
-        // 2. Erstelle einen Consumer<Integer>, der "Punkte: ..." ausgibt.
-        // 3. Erstelle einen Supplier<String>, der ein fixes heutiges Thema liefert.
-        // 4. Erstelle eine Function<Double, Double>, die Netto in Brutto umrechnet.
+        Predicate<String> istEmail = text -> text.contains("@");
+        Consumer<Integer> punkteDrucken = punkte -> System.out.println("Punkte: " + punkte);
+        Supplier<String> heutigesThema = () -> "Lambda-Ausdruecke";
+        Function<Double, Double> nettoZuBrutto = netto -> netto * 1.20;
+
+        System.out.println("Ist test@example.com eine E-Mail? " + istEmail.test("test@example.com"));
+        punkteDrucken.accept(88);
+        System.out.println("Heutiges Thema: " + heutigesThema.get());
+        System.out.println("120 netto sind brutto: " + nettoZuBrutto.apply(120.0));
     }
 }

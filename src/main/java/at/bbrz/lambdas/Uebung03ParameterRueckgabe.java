@@ -36,11 +36,16 @@ public class Uebung03ParameterRueckgabe {
         Rechner mitLokalerVariable = (a, b) -> a + b + bonus;
         System.out.println("5 + 6 + Bonus = " + mitLokalerVariable.berechne(5, 6));
 
-        // Aufgabe:
-        // 1. Erstelle eine TextAktion, die am Ende ein Rufzeichen anhaengt.
-        // 2. Erstelle eine ZahlenPruefung fuer negative Zahlen.
-        // 3. Erstelle eine ZahlenPruefung fuer Zahlen, die durch 3 teilbar sind.
-        // 4. Warum darf die Variable bonus nach dem Lambda nicht veraendert werden?
+        TextAktion rufzeichen = text -> text + "!";
+        System.out.println(rufzeichen.anwenden("Fertig"));
+
+        ZahlenPruefung istNegativ = zahl -> zahl < 0;
+        ZahlenPruefung durchDreiTeilbar = zahl -> zahl % 3 == 0;
+
+        pruefeUndDrucke(-8, istNegativ);
+        pruefeUndDrucke(27, durchDreiTeilbar);
+
+        System.out.println("bonus darf nach dem Lambda nicht veraendert werden, weil lokale Variablen im Lambda effektiv final sein muessen.");
     }
 
     private static void pruefeUndDrucke(int zahl, ZahlenPruefung pruefung) {

@@ -65,11 +65,33 @@ public class Uebung05ListenUndStreams {
 
         System.out.println("Anzahl Java-Kursteilnehmer: " + anzahlJava);
 
-        // Aufgabe:
-        // 1. Gib alle Personen aus, die juenger als 30 sind.
-        // 2. Gib nur die Kursnamen aus.
-        // 3. Sortiere die Personen nach Namen.
-        // 4. Zaehle alle Personen im Linux-Kurs.
-        // 5. Ermittle das hoechste Alter.
+        System.out.println("Personen juenger als 30:");
+        personen.stream()
+                .filter(person -> person.alter() < 30)
+                .forEach(person -> System.out.println(person.name() + " (" + person.alter() + ")"));
+
+        System.out.println("Kursnamen:");
+        personen.stream()
+                .map(person -> person.kurs())
+                .distinct()
+                .forEach(kurs -> System.out.println("- " + kurs));
+
+        System.out.println("Nach Namen sortiert:");
+        personen.stream()
+                .sorted(Comparator.comparing(person -> person.name()))
+                .forEach(person -> System.out.println(person.name()));
+
+        long anzahlLinux = personen.stream()
+                .filter(person -> person.kurs().equals("Linux"))
+                .count();
+
+        System.out.println("Anzahl Linux-Kursteilnehmer: " + anzahlLinux);
+
+        int hoechstesAlter = personen.stream()
+                .mapToInt(person -> person.alter())
+                .max()
+                .orElse(0);
+
+        System.out.println("Hoechstes Alter: " + hoechstesAlter);
     }
 }

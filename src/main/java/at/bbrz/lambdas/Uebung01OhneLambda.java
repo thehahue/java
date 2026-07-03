@@ -35,10 +35,18 @@ public class Uebung01OhneLambda {
             }
         });
 
-        // Aufgabe:
-        // 1. Erstelle eine eigene Klasse Modulo, die Rechner implementiert.
-        // 2. Erstelle eine anonyme Klasse, die die kleinere Zahl zurueckgibt.
-        // 3. Warum ist diese Schreibweise fuer kleine Operationen sehr lang?
+        Rechner modulo = new Modulo();
+        System.out.println("10 % 5 = " + modulo.berechne(10, 5));
+
+        Rechner kleinereZahl = new Rechner() {
+            @Override
+            public int berechne(int a, int b) {
+                return Math.min(a, b);
+            }
+        };
+
+        System.out.println("Kleiner von 10 und 5 = " + kleinereZahl.berechne(10, 5));
+        System.out.println("Anonyme Klassen brauchen fuer kleine Operationen viel Code, weil Klasse, Methode und Override ausgeschrieben werden.");
     }
 
     private static void ausfuehren(String name, Rechner rechner) {
