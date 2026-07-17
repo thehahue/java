@@ -1,9 +1,6 @@
 package at.bbrz.lambdas;
 
-import java.util.function.Consumer;
-import java.util.function.Function;
-import java.util.function.Predicate;
-import java.util.function.Supplier;
+import java.util.function.*;
 
 public class Uebung04StandardInterfaces {
 
@@ -34,6 +31,9 @@ public class Uebung04StandardInterfaces {
         Function<String, Integer> laenge = text -> text.length();
         Function<String, String> kuerzel = text -> text.substring(0, 3).toUpperCase();
         Function<Integer, String> bewertung = punkte -> punkte >= 50 ? "bestanden" : "nicht bestanden";
+        BiFunction<Integer, Integer, String> addition = (wert1, wert2) -> String.valueOf(wert1 + wert2);
+
+        System.out.println("Addition: " + addition.apply(10, 10));
 
         System.out.println("Laenge von Lambda = " + laenge.apply("Lambda"));
         System.out.println("Kuerzel von Daniel = " + kuerzel.apply("Daniel"));
