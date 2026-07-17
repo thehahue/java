@@ -33,8 +33,11 @@ public class Uebung06MethodReferences {
         System.out.println("Nach Name sortiert:");
         personen.stream()
                 .sorted(Comparator.comparing(Person::name))
+                //.sorted(Comparator.comparing(person -> person.name()))
                 .map(Person::name)
+                //.map(person -> person.name())
                 .forEach(System.out::println);
+                //.forEach(name -> System.out.println(name));
 
         System.out.println("Nach Alter sortiert:");
         personen.stream()
@@ -62,10 +65,17 @@ public class Uebung06MethodReferences {
 
         List<Integer> zahlen = List.of(3, 6, 9, 12);
         zahlen.forEach(System.out::println);
+
+        // nicht mit Method Reference darstellbar
+        Function<Person, Person> demo = person -> {
+            System.out.println(person.name()); // Method Reference auf das?
+            personDrucken(person);             // Oder Method Reference auf das?
+            return person;
+        };
     }
 
     private static void personDrucken(Person person) {
-        System.out.println(person.name() + " ist " + person.alter() + " Jahre alt.");
+        System.out.println(person.name() + " ist " + person.alter() + " Jahre alt." +", Kurs:"+ person.kurs());
     }
 
     private static Person neuePersonOhneDetails(String name) {
